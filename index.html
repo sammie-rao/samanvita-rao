@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samanvita Rao — Data & Legal Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* ── PERSONALITY PALETTE ─────────────────────────────
+       Dark midnight (control, depth)
+       Crimson / wine (intensity, passion)
+       Dusty rose / mauve (vulnerability, longing)
+       Deep violet (analytical mind, pattern-seeking)
+       Warm ivory (truth beneath everything)
+    ──────────────────────────────────────────────────── */
+    --midnight:   #0D0810;
+    --deep:       #160E1C;
+    --surface:    #1F1428;
+    --card:       #261933;
+
+    --crimson:    #C4405A;
+    --crimson-dim:#9B3247;
+    --wine:       #7A1E30;
+
+    --rose:       #E8909F;
+    --rose-dim:   #C4788A;
+    --mauve:      #9B6070;
+
+    --violet:     #7C5B9E;
+    --violet-dim: #5E4278;
+    --violet-pale:#B69FCC;
+
+    --ivory:      #F5EAE2;
+    --ivory-dim:  #D4C0B8;
+    --ivory-soft: #A8968E;
+
+    --border:     rgba(196, 64, 90, 0.15);
+    --border-v:   rgba(124, 91, 158, 0.2);
+    --border-w:   rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--midnight);
+    color: var(--ivory);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── ATMOSPHERIC BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 100% 0%, rgba(124,91,158,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 0% 100%, rgba(196,64,90,0.10) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(13,8,16,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border-w);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--rose);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory-soft);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    color: var(--crimson) !important;
+    border: 0.5px solid var(--crimson);
+    padding: 0.4rem 1.2rem;
+    border-radius: 1px;
+    transition: background 0.2s, color 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--crimson) !important;
+    color: var(--ivory) !important;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(196,64,90,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,64,90,0.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-orb-1 {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,64,90,0.08) 0%, transparent 70%);
+    top: -150px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-orb-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124,91,158,0.08) 0%, transparent 70%);
+    bottom: -100px; left: -50px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rose-dim);
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--ivory);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.4s;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--crimson);
+  }
+
+  .hero-name .line-2 {
+    display: block;
+    color: var(--violet-pale);
+  }
+
+  .hero-descriptor {
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: 300;
+    color: var(--ivory-dim);
+    max-width: 500px;
+    margin-bottom: 3rem;
+    line-height: 1.85;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.6s;
+    border-left: 1.5px solid var(--crimson);
+    padding-left: 1.25rem;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.75s;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--violet-pale);
+    border: 0.5px solid rgba(124,91,158,0.3);
+    padding: 0.28rem 0.75rem;
+    border-radius: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .tag:hover { border-color: var(--violet); color: var(--ivory); }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    background: var(--crimson);
+    padding: 0.85rem 2.2rem;
+    border-radius: 1px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--crimson-dim); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    border: 0.5px solid rgba(245,234,226,0.2);
+    padding: 0.85rem 2.2rem;
+    border-radius: 1px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--rose); color: var(--rose); transform: translateY(-2px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem; left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ivory-soft);
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.4s;
+  }
+
+  .scroll-line {
+    width: 40px; height: 0.5px;
+    background: var(--mauve);
+    position: relative; overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--rose);
+    animation: slide 2.5s ease infinite 1.8s;
+  }
+
+  /* ── SHARED SECTION STYLES ── */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 7.5rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--rose-dim);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1; max-width: 50px;
+    height: 0.5px;
+    background: var(--crimson);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ivory);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-title em { font-style: italic; color: var(--crimson); font-weight: 300; }
+  .section-title .v { color: var(--violet-pale); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--deep); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6rem;
+    align-items: start;
+    margin-top: 4rem;
+  }
+
+  .about-text p {
+    font-size: 0.96rem;
+    font-weight: 300;
+    color: var(--ivory-dim);
+    margin-bottom: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .about-text strong { color: var(--ivory); font-weight: 500; }
+
+  .about-text .highlight {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--rose);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 1.5px solid var(--wine);
+  }
+
+  .stats-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    padding: 1.5rem 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .stat-card:hover { border-color: rgba(196,64,90,0.5); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 2px; height: 0;
+    background: linear-gradient(to bottom, var(--crimson), var(--violet));
+    transition: height 0.4s;
+  }
+
+  .stat-card:hover::before { height: 100%; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    color: var(--crimson);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-label {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--ivory-soft);
+    line-height: 1.4;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--midnight); }
+
+  .exp-list {
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .exp-list::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0.5px;
+    background: linear-gradient(to bottom, var(--wine), var(--violet-dim), transparent);
+  }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 3rem;
+    padding: 0 0 3.5rem;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--midnight);
+    border: 1.5px solid var(--crimson);
+    transition: background 0.25s, box-shadow 0.25s;
+  }
+
+  .exp-item:hover::before {
+    background: var(--crimson);
+    box-shadow: 0 0 10px rgba(196,64,90,0.4);
+  }
+
+  .exp-meta { padding-left: 2rem; padding-top: 0.2rem; }
+
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.67rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose-dim);
+    margin-bottom: 0.3rem;
+  }
+
+  .exp-dates {
+    font-size: 0.75rem;
+    color: var(--ivory-soft);
+    opacity: 0.65;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    color: var(--ivory);
+    margin-bottom: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .exp-desc {
+    font-size: 0.86rem;
+    font-weight: 300;
+    color: var(--ivory-dim);
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  .exp-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+    color: var(--violet-pale);
+    background: rgba(124,91,158,0.08);
+    border: 0.5px solid rgba(124,91,158,0.22);
+    padding: 0.18rem 0.6rem;
+    border-radius: 1px;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--deep); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin-top: 4rem;
+  }
+
+  .skill-category {
+    background: var(--surface);
+    border: 0.5px solid var(--border-v);
+    border-radius: 2px;
+    padding: 1.75rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-category::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 100% 0%, rgba(124,91,158,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .skill-category:hover { border-color: rgba(196,64,90,0.4); transform: translateY(-3px); }
+
+  .skill-icon { font-size: 1rem; margin-bottom: 0.7rem; opacity: 0.6; }
+
+  .skill-cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ivory);
+    margin-bottom: 0.2rem;
+  }
+
+  .skill-cat-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose-dim);
+    opacity: 0.7;
+    margin-bottom: 1rem;
+  }
+
+  .skill-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .skill-item {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--ivory-dim);
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid var(--border-w);
+    padding: 0.22rem 0.6rem;
+    border-radius: 1px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-item:hover { border-color: var(--rose-dim); color: var(--ivory); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--midnight); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+    margin-top: 4rem;
+  }
+
+  .project-card {
+    background: var(--deep);
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    padding: 2rem 2rem 1.75rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1.5px;
+    background: linear-gradient(to right, var(--crimson), var(--violet), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover { border-color: rgba(196,64,90,0.4); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rose-dim);
+    opacity: 0.7;
+    margin-bottom: 0.7rem;
+  }
+
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--ivory);
+    margin-bottom: 0.7rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--ivory-dim);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-skills { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+  .project-skill {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: var(--ivory-soft);
+    border: 0.5px solid var(--border-w);
+    padding: 0.14rem 0.5rem;
+    border-radius: 1px;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--deep); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-top: 4rem;
+  }
+
+  .edu-card {
+    border: 0.5px solid var(--border-v);
+    border-radius: 2px;
+    padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+    background: var(--surface);
+  }
+
+  .edu-card:hover { border-color: rgba(124,91,158,0.5); }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    color: var(--violet-pale);
+    opacity: 0.75;
+    margin-bottom: 0.6rem;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.35;
+    margin-bottom: 0.35rem;
+  }
+
+  .edu-school {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--rose-dim);
+    margin-bottom: 0.9rem;
+  }
+
+  .edu-courses {
+    font-size: 0.76rem;
+    font-weight: 300;
+    color: var(--ivory-soft);
+    line-height: 1.65;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+
+  .contact-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 9rem 4rem;
+    text-align: center;
+  }
+
+  .contact-inner .section-label { justify-content: center; }
+  .contact-inner .section-label::after { max-width: 40px; }
+
+  .contact-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rose);
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-sub {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--ivory-dim);
+    margin-bottom: 3.5rem;
+    line-height: 1.8;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ivory-dim);
+    text-decoration: none;
+    padding: 0.75rem 1.75rem;
+    border: 0.5px solid var(--border-w);
+    border-radius: 1px;
+    transition: border-color 0.25s, color 0.25s;
+  }
+
+  .contact-link:hover { border-color: var(--rose); color: var(--rose); }
+  .contact-link.primary { border-color: var(--crimson); color: var(--crimson); }
+  .contact-link.primary:hover { background: var(--crimson); color: var(--ivory); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--midnight);
+    border-top: 0.5px solid var(--border-w);
+    padding: 1.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--ivory-soft);
+    opacity: 0.35;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 0.65; }
+  }
+
+  @keyframes slide {
+    0% { left: -100%; }
+    100% { left: 120%; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, .section-inner, .contact-inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .exp-meta { padding-left: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .hero-name { font-size: clamp(3rem, 14vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Samanvita Rao</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-orb-1"></div>
+  <div class="hero-orb-2"></div>
+
+  <p class="hero-eyebrow">Data &amp; Legal Analyst &nbsp;·&nbsp; Hyderabad, India &nbsp;·&nbsp; Open to Work</p>
+
+  <h1 class="hero-name">
+    Samanvita<br>
+    <em>Rao.</em>
+  </h1>
+
+  <p class="hero-descriptor">
+    Turning complex datasets into clear business decisions —<br>
+    across tech, legal, and startup environments.
+  </p>
+
+  <div class="hero-tags">
+    <span class="tag">SQL</span>
+    <span class="tag">Power BI</span>
+    <span class="tag">Tableau</span>
+    <span class="tag">Python</span>
+    <span class="tag">Clio</span>
+    <span class="tag">Westlaw</span>
+    <span class="tag">Salesforce</span>
+    <span class="tag">Figma</span>
+    <span class="tag">Google Analytics</span>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#experience" class="btn-primary">View Work ↓</a>
+    <a href="mailto:samraosr97@gmail.com" class="btn-outline">Get In Touch</a>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label reveal">About</p>
+    <h2 class="section-title reveal">Analyst by mind,<br><em>designer</em> <span class="v">by training.</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="highlight reveal">"Turning complexity into clarity — whether that's a dataset, a case file, or a user journey."</p>
+        <p class="reveal">I'm a data and legal analyst with <strong>3+ years of experience</strong> turning messy datasets into decisions that move businesses forward. My career spans senior analyst roles at <strong>Apple</strong> and <strong>CAT Technology</strong>, co-founding a legal-tech startup in NYC, and most recently combining analytical precision with legal case work at a law firm in Princeton, NJ.</p>
+        <p class="reveal">I hold an <strong>MS in International Business (Business Analytics)</strong> from Hult International Business School, Boston, and a Diploma in Communication Design from <strong>ISDI Parsons Mumbai</strong> — giving me a rare blend of data fluency, legal literacy, and design sensibility.</p>
+        <p class="reveal">Currently open to <strong>Data Analyst, Business Analyst, and Legal Analyst</strong> roles — on-site, hybrid, or remote.</p>
+      </div>
+      <div class="stats-col">
+        <div class="stat-card reveal">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Years of professional experience across 3 countries</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">25%</div>
+          <div class="stat-label">Bonus accuracy improvement at CAT Technology</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Tools across data, legal &amp; design disciplines</div>
+        </div>
+        <div class="stat-card reveal">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Companies — from Apple to legal-tech startups</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <p class="section-label reveal">Experience</p>
+    <h2 class="section-title reveal">Where I've <em>worked.</em></h2>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Law Offices of Mark H. Jaffe</div>
+          <div class="exp-dates">Aug 2025 – Mar 2026 · Princeton, NJ</div>
+        </div>
+        <div>
+          <div class="exp-role">Legal Analyst &amp; Assistant</div>
+          <p class="exp-desc">Reviewed police reports, CAD logs, and bodycam footage to build structured case summaries. Drafted legal correspondence, managed case files in Clio, conducted research in Westlaw, and maintained digital archives in SharePoint and Google Drive.</p>
+          <div class="exp-pills">
+            <span class="pill">Clio</span><span class="pill">Westlaw</span><span class="pill">Adobe Acrobat</span><span class="pill">SharePoint</span><span class="pill">Microsoft Word</span><span class="pill">Outlook</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Legal Fiber (Start-Up)</div>
+          <div class="exp-dates">Nov 2023 – Oct 2024 · New York City, NY</div>
+        </div>
+        <div>
+          <div class="exp-role">Co-Founder &amp; Data Analyst</div>
+          <p class="exp-desc">Co-founded a legal-tech startup from scratch. Led analytics, product, and operations — analyzing user engagement via Google Analytics and Hotjar, managing the WordPress site, and building KPI dashboards in Excel and Google Sheets.</p>
+          <div class="exp-pills">
+            <span class="pill">Google Analytics</span><span class="pill">Hotjar</span><span class="pill">WordPress</span><span class="pill">Notion</span><span class="pill">Slack</span><span class="pill">Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">CAT Technology Inc.</div>
+          <div class="exp-dates">Apr 2023 – Feb 2024 · Mahwah, NJ</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Data Analyst</div>
+          <p class="exp-desc">Improved bonus processing accuracy by 25% through data integrity work in Excel and SQL. Built Power BI dashboards for senior leadership and drove a 15% rise in referral program participation through Tableau visualisations and Salesforce-tracked client programs.</p>
+          <div class="exp-pills">
+            <span class="pill">Power BI</span><span class="pill">Tableau</span><span class="pill">SQL</span><span class="pill">Excel</span><span class="pill">Salesforce</span><span class="pill">JIRA</span><span class="pill">Confluence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Apple Inc. (via Artech LLC)</div>
+          <div class="exp-dates">Oct 2022 – Apr 2023 · Austin, TX</div>
+        </div>
+        <div>
+          <div class="exp-role">Senior Data Analyst</div>
+          <p class="exp-desc">Validated large company datasets in SQL and Excel; performed data cleaning with Python (pandas). Documented and standardised validation pipelines in Confluence and JIRA across cross-functional teams.</p>
+          <div class="exp-pills">
+            <span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Excel</span><span class="pill">JIRA</span><span class="pill">Confluence</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Pitch Global</div>
+          <div class="exp-dates">Jun – Sep 2022 · San Francisco, CA</div>
+        </div>
+        <div>
+          <div class="exp-role">Data Analyst Intern, Marketing Analytics</div>
+          <p class="exp-desc">Built Excel and Tableau dashboards tracking referral program performance — contributing to a 20% participation increase. Used Google Analytics for behavioural analysis and created PowerPoint training materials for new hire onboarding.</p>
+          <div class="exp-pills">
+            <span class="pill">Excel</span><span class="pill">Tableau</span><span class="pill">Google Analytics</span><span class="pill">PowerPoint</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-company">Cognizant</div>
+          <div class="exp-dates">Jun – Aug 2021 · Hyderabad, India</div>
+        </div>
+        <div>
+          <div class="exp-role">UX Designer</div>
+          <p class="exp-desc">Designed wireframes and interactive prototypes in Figma and Adobe XD. Conducted usability testing, maintained a shared component library, and handed off specs via Zeplin.</p>
+          <div class="exp-pills">
+            <span class="pill">Figma</span><span class="pill">Adobe XD</span><span class="pill">Zeplin</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-label reveal">Skills</p>
+    <h2 class="section-title reveal">Tools &amp; <em>expertise.</em></h2>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <div class="skill-icon">◈</div>
+        <div class="skill-cat-name">Analytics &amp; BI</div>
+        <div class="skill-cat-sub">Data &amp; Reporting</div>
+        <div class="skill-items">
+          <span class="skill-item">Excel (Advanced)</span><span class="skill-item">Power BI</span><span class="skill-item">Tableau</span><span class="skill-item">SQL</span><span class="skill-item">Python (pandas)</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-icon">◉</div>
+        <div class="skill-cat-name">Legal Tech</div>
+        <div class="skill-cat-sub">Case &amp; Research</div>
+        <div class="skill-items">
+          <span class="skill-item">Clio</span><span class="skill-item">Westlaw</span><span class="skill-item">Adobe Acrobat</span><span class="skill-item">SharePoint</span><span class="skill-item">Microsoft Word</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-icon">◎</div>
+        <div class="skill-cat-name">Marketing Analytics</div>
+        <div class="skill-cat-sub">Web &amp; Growth</div>
+        <div class="skill-items">
+          <span class="skill-item">Google Analytics</span><span class="skill-item">Hotjar</span><span class="skill-item">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-icon">◇</div>
+        <div class="skill-cat-name">Design &amp; Prototyping</div>
+        <div class="skill-cat-sub">UX &amp; Visual</div>
+        <div class="skill-items">
+          <span class="skill-item">Figma</span><span class="skill-item">Adobe XD</span><span class="skill-item">Zeplin</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-icon">◆</div>
+        <div class="skill-cat-name">CRM &amp; Project Tools</div>
+        <div class="skill-cat-sub">Operations</div>
+        <div class="skill-items">
+          <span class="skill-item">Salesforce</span><span class="skill-item">JIRA</span><span class="skill-item">Confluence</span><span class="skill-item">Notion</span><span class="skill-item">Slack</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-icon">◐</div>
+        <div class="skill-cat-name">Certifications</div>
+        <div class="skill-cat-sub">Verified</div>
+        <div class="skill-items">
+          <span class="skill-item">SQL</span><span class="skill-item">Power BI</span><span class="skill-item">Tableau</span><span class="skill-item">Intro to Python</span><span class="skill-item">AWS Cloud</span><span class="skill-item">Cybersecurity</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label reveal">Projects</p>
+    <h2 class="section-title reveal">Simulations &amp; <em>projects.</em></h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-source">Quantium · Forage · Jul 2022</div>
+        <div class="project-title">Data Analytics Job Simulation</div>
+        <p class="project-desc">End-to-end analytics simulation: prepared transaction datasets in Excel and Python, performed customer segmentation, identified benchmark stores for retail layout uplift testing, and delivered commercial reports to the Category Manager.</p>
+        <div class="project-skills">
+          <span class="project-skill">Data Analysis</span><span class="project-skill">Python</span><span class="project-skill">Statistical Analysis</span><span class="project-skill">Data Visualisation</span><span class="project-skill">Commercial Thinking</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-source">PwC Switzerland · Forage · Sep 2023</div>
+        <div class="project-title">Power BI Job Simulation</div>
+        <p class="project-desc">Built Power BI dashboards conveying KPIs for client stakeholders. Analysed HR data to identify root causes of executive gender balance gaps and communicated findings via concise stakeholder briefs.</p>
+        <div class="project-skills">
+          <span class="project-skill">Power BI</span><span class="project-skill">Business Intelligence</span><span class="project-skill">KPI Development</span><span class="project-skill">Quantitative Analysis</span>
+        </div>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-source">BP · Forage · Oct 2023</div>
+        <div class="project-title">Digital Design &amp; UX Simulation</div>
+        <p class="project-desc">Developed user personas, Figma wireframes, and interactive prototypes for an electric vehicle mobile app. Presented design rationale in a simulated client-facing review.</p>
+        <div class="project-skills">
+          <span class="project-skill">Figma</span><span class="project-skill">User Research</span><span class="project-skill">Wireframing</span><span class="project-skill">Prototyping</span><span class="project-skill">Mobile UI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <p class="section-label reveal">Education</p>
+    <h2 class="section-title reveal">Where I <em>studied.</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-year">2021 – 2022 · Boston, MA</div>
+        <div class="edu-degree">MS International Business (Business Analytics)</div>
+        <div class="edu-school">Hult International Business School</div>
+        <div class="edu-courses">Financial Planning &amp; Analysis · Business Intelligence · Data Analytics &amp; Visualisation · Supply Chain Analytics · Global Economics · Digital Analytics · Data Optimisation</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">2015 – 2018 · Mumbai, India</div>
+        <div class="edu-degree">BA Sociology</div>
+        <div class="edu-school">University of Mumbai</div>
+        <div class="edu-courses">Research Methodology · Social Theory · Human Development · Advertising · Media &amp; Society · Social Psychology · Statistics for Social Sciences</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-year">2015 – 2020 · Mumbai, India</div>
+        <div class="edu-degree">Diploma in Communication Design</div>
+        <div class="edu-school">ISDI Parsons Mumbai</div>
+        <div class="edu-courses">Typography &amp; Visual Communication · Brand Identity · UI/UX Design · Advertising Design · Digital Media &amp; Content Strategy · Design Research · Motion Graphics</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal" style="text-align:center; margin-bottom: 1.5rem;">Let's <em>connect.</em></h2>
+    <p class="contact-quote reveal">"Open to the right opportunity —<br>not just any opportunity."</p>
+    <p class="contact-sub reveal">Available for Data Analyst, Business Analyst, and Legal Analyst roles globally. Always happy to talk about data, design, or anything in between.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:samraosr97@gmail.com" class="contact-link primary">✉ Email Me</a>
+      <a href="https://www.linkedin.com/in/samanvita-rao" target="_blank" class="contact-link">↗ LinkedIn</a>
+      <a href="tel:+917304019555" class="contact-link">✆ +91 730 401 9555</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Samanvita Rao</p>
+  <p>Hyderabad, India · Open to Work · samraosr97@gmail.com</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      const delay = parseInt(entry.target.dataset.delay || 0);
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 5) * 70;
+  observer.observe(el);
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
