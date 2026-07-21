@@ -159,6 +159,15 @@
     color:var(--teal); text-decoration:none; border-bottom:1px solid var(--teal); padding-bottom:1px;
   }
   .artifact-download:hover{color:var(--accent-deep); border-color:var(--accent-deep);}
+  .outcome-gallery{ display:flex; gap:14px; overflow-x:auto; padding:14px 0 6px; margin-top:14px; }
+  .outcome-gallery img{
+    height:230px; width:auto; border:1px solid var(--rule); background:#fff; flex-shrink:0;
+    box-shadow:0 4px 14px rgba(32,38,44,0.12);
+  }
+  .outcome-gallery .g-cap{
+    font-family:var(--mono); font-size:0.65rem; color:var(--ink-soft); text-align:center; margin-top:6px;
+  }
+  .gallery-item{ display:flex; flex-direction:column; align-items:center; }
 
   .browser-chrome{
     display:flex; align-items:center; gap:6px; padding:9px 14px;
@@ -431,6 +440,16 @@
         </table>
         <div class="sheet-summary">"Revenue is +1.9% vs last week, and up +19.8% across the Wk 1–Wk 5 window shown above."</div>
         <a class="artifact-download" href="./case-file-02-dashboard-outcome.xlsx" download>⬇ Download the workbook (.xlsx) — Before/After sheets, live formulas &amp; native charts</a>
+        <div class="outcome-gallery">
+          <div class="gallery-item">
+            <img src="./case2-sheet-before.jpg" alt="Before sheet — ambiguous stacked chart, alphabetical legend">
+            <div class="g-cap">BEFORE — as shipped</div>
+          </div>
+          <div class="gallery-item">
+            <img src="./case2-sheet-after.jpg" alt="After sheet — annotated single-metric charts, pinned date range">
+            <div class="g-cap">AFTER — redesigned</div>
+          </div>
+        </div>
       </div>
 
       <div class="subhead">Outcome</div>
@@ -594,6 +613,13 @@
           </div>
         </div>
         <a class="artifact-download" href="./case-file-04-ai-trust-slides.pptx" download>⬇ Download the deck (.pptx) — 5 slides, methodology through outcome</a>
+        <div class="outcome-gallery">
+          <div class="gallery-item"><img src="./case4-slide-01.jpg" alt="Slide 1 — title"><div class="g-cap">Slide 1</div></div>
+          <div class="gallery-item"><img src="./case4-slide-02.jpg" alt="Slide 2 — context"><div class="g-cap">Slide 2</div></div>
+          <div class="gallery-item"><img src="./case4-slide-03.jpg" alt="Slide 3 — findings"><div class="g-cap">Slide 3</div></div>
+          <div class="gallery-item"><img src="./case4-slide-04.jpg" alt="Slide 4 — design response"><div class="g-cap">Slide 4</div></div>
+          <div class="gallery-item"><img src="./case4-slide-05.jpg" alt="Slide 5 — outcome"><div class="g-cap">Slide 5</div></div>
+        </div>
       </div>
 
       <div class="subhead">Outcome</div>
