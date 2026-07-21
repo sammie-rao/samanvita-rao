@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File 05 — Outcome Mockup — Onboarding Redesign</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20262C; --ink-soft:#454F58; --paper:#EFE8D9; --paper-deep:#E4DBC6;
+    --card:#F8F4EA; --accent:#C99A2E; --accent-deep:#9C7620; --teal:#2F5D62; --rule:#C7BCA3;
+    --serif:'Fraunces',serif; --sans:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5;}
+  .frame-label{
+    text-align:center; padding:14px; font-family:var(--mono); font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);
+    background:var(--paper-deep); border-bottom:1px solid var(--rule);
+  }
+  .app{max-width:920px; margin:0 auto; background:var(--card); min-height:100vh; border-left:1px solid var(--rule); border-right:1px solid var(--rule);}
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 32px; border-bottom:1px solid var(--rule); background:var(--ink); color:var(--paper);
+    position:relative;
+  }
+  .topbar .brand{font-family:var(--serif); font-weight:600; font-size:1.05rem;}
+  .topbar .brand span{color:var(--accent);}
+
+  .resume-banner{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--accent); color:var(--ink); padding:10px 32px; font-size:0.85rem;
+  }
+  .resume-banner .txt strong{font-weight:600;}
+  .resume-banner button{
+    background:var(--ink); color:var(--paper); border:none; padding:6px 14px;
+    font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; cursor:pointer;
+  }
+  .resume-banner .dismiss{background:transparent; color:var(--ink); text-decoration:underline; padding:0; margin-left:10px;}
+
+  .content{padding:36px 60px 60px; max-width:640px; margin:0 auto;}
+
+  .eyebrow{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:14px;
+  }
+  h1.step-title{font-family:var(--serif); font-size:1.9rem; font-weight:600; margin:0 0 12px;}
+  p.step-sub{color:var(--ink-soft); font-size:1rem; margin:0 0 30px;}
+
+  .invoice-card{
+    background:var(--paper); border:1px solid var(--rule); padding:22px; margin-bottom:26px;
+  }
+  .row{display:flex; justify-content:space-between; margin-bottom:14px;}
+  .row label{font-size:0.85rem; font-weight:600; display:block; margin-bottom:5px;}
+  .row input{width:100%; padding:9px 11px; border:1px solid var(--rule); background:var(--card); font-family:var(--sans);}
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+
+  .btn-primary{
+    display:inline-block; background:var(--teal); color:var(--paper); padding:14px 26px;
+    font-weight:600; border:none; cursor:pointer; font-size:0.95rem;
+  }
+
+  .trust-box{
+    background:var(--card); border:1px solid var(--rule); padding:18px 20px; margin-top:26px;
+  }
+  .trust-box .title{font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:8px;}
+  .trust-box p{font-size:0.86rem; margin:0 0 6px; color:var(--ink-soft);}
+  .trust-badges{display:flex; gap:10px; margin-top:10px;}
+  .trust-badges span{
+    font-family:var(--mono); font-size:0.65rem; background:var(--paper-deep); padding:4px 8px; color:var(--ink-soft);
+  }
+
+  .divider{border:none; border-top:1px dashed var(--rule); margin:40px 0;}
+
+  .note-callout{
+    background:var(--paper); border:1px solid var(--accent); padding:14px 16px; font-size:0.82rem; color:var(--ink-soft);
+  }
+  .note-callout strong{color:var(--accent-deep); display:block; font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="frame-label">OUTCOME MOCKUP — CASE FILE 05 — ONBOARDING REDESIGN — WEB APP</div>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">Ledger<span>Lite</span></div>
+  </div>
+
+  <div class="resume-banner">
+    <div class="txt">Setup isn't finished yet — <strong>add your bank details</strong> when you're ready to get paid.</div>
+    <div>
+      <button>Finish setup</button>
+      <button class="dismiss">Later</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="eyebrow">Step 1 of 1 — everything else can wait</div>
+    <h1 class="step-title">Send your first invoice</h1>
+    <p class="step-sub">No tax categories, no bank setup — just the invoice. You can fill the rest in later.</p>
+
+    <div class="invoice-card">
+      <div class="row">
+        <div style="width:100%;">
+          <label>Bill to</label>
+          <input type="text" placeholder="Client or business name">
+        </div>
+      </div>
+      <div class="row-2" style="margin-bottom:14px;">
+        <div>
+          <label>Amount</label>
+          <input type="text" placeholder="₹ 0.00">
+        </div>
+        <div>
+          <label>Due date</label>
+          <input type="text" placeholder="DD / MM / YYYY">
+        </div>
+      </div>
+      <div class="row">
+        <div style="width:100%;">
+          <label>What's this for</label>
+          <input type="text" placeholder="e.g. Website design — March">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary">Send invoice</button>
+
+    <hr class="divider">
+
+    <div class="eyebrow">Shown only after the first invoice is sent</div>
+    <div class="trust-box">
+      <div class="title">Why we ask for bank details</div>
+      <p>So your client's payment lands directly in your account — this step is only for receiving money, never for taking it out.</p>
+      <div class="trust-badges">
+        <span>256-BIT ENCRYPTED</span>
+        <span>NEVER SHARED WITH CLIENTS</span>
+      </div>
+    </div>
+
+    <div style="height:20px;"></div>
+    <div class="note-callout">
+      <strong>Design rationale</strong>
+      Bank connection and tax setup are deferred until after the first invoice is sent, with a plain-language "why we ask" — directly addressing Findings 01 and 02, where upfront setup felt irrelevant or looked like a scam signal.
+    </div>
+  </div>
+</div>
+</body>
+</html>

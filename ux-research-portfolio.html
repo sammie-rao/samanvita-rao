@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samanvita Rao — UX Research Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20262C;
+    --ink-soft:#454F58;
+    --paper:#EFE8D9;
+    --paper-deep:#E4DBC6;
+    --card:#F8F4EA;
+    --accent:#C99A2E;
+    --accent-deep:#9C7620;
+    --teal:#2F5D62;
+    --rule:#C7BCA3;
+    --muted-flag:#DCD2B8;
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    background-image: linear-gradient(var(--paper-deep) 1px, transparent 1px);
+    background-size: 100% 42px;
+    background-position: 0 220px;
+  }
+
+  a{color:var(--teal);}
+  ::selection{background:var(--accent); color:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(239,232,217,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .wordmark{ font-family:var(--serif); font-weight:600; font-size:1.05rem; letter-spacing:0.02em; }
+  .wordmark span{color:var(--accent-deep);}
+  .navlinks{ display:flex; gap:28px; font-family:var(--mono); font-size:0.72rem; letter-spacing:0.06em; text-transform:uppercase; }
+  .navlinks a{color:var(--ink-soft); text-decoration:none; border-bottom:1px solid transparent;}
+  .navlinks a:hover{border-bottom:1px solid var(--accent-deep); color:var(--ink);}
+  @media (max-width:720px){ .navlinks{display:none;} }
+
+  /* HERO */
+  header.hero{ padding:110px 6vw 70px; max-width:980px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--teal); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--teal); }
+  h1.headline{
+    font-family:var(--serif); font-optical-sizing:auto; font-weight:600;
+    font-size:clamp(2.2rem, 5vw, 3.6rem); line-height:1.08; letter-spacing:-0.01em; margin:0 0 28px;
+  }
+  h1.headline em{ font-style:italic; font-weight:500; color:var(--accent-deep); }
+  .hero p.sub{ font-size:1.08rem; color:var(--ink-soft); max-width:640px; margin:0 0 34px; }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:22px; font-family:var(--mono); font-size:0.78rem;
+    color:var(--ink-soft); border-top:1px solid var(--rule); padding-top:20px;
+  }
+  .hero-meta strong{color:var(--ink); font-weight:500;}
+
+  /* BRIDGE */
+  .bridge{
+    max-width:980px; margin:0 6vw 90px; padding:34px 38px;
+    background:var(--card); border:1px solid var(--rule); border-left:4px solid var(--accent);
+    position:relative;
+  }
+  .bridge p{ font-family:var(--serif); font-size:1.25rem; font-weight:400; line-height:1.5; margin:0; }
+  .bridge .tag{
+    position:absolute; top:-12px; left:34px; background:var(--accent); color:var(--ink);
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px;
+  }
+
+  /* INDEX */
+  .index-heading{ max-width:980px; margin:0 6vw 40px; display:flex; align-items:baseline; gap:16px; }
+  .index-heading h2{ font-family:var(--serif); font-size:1.6rem; font-weight:600; margin:0; }
+  .index-heading .count{ font-family:var(--mono); font-size:0.8rem; color:var(--ink-soft); }
+
+  section.files{
+    max-width:980px; margin:0 auto 120px; padding:0 6vw;
+    display:flex; flex-direction:column; gap:64px;
+  }
+
+  .case{
+    background:var(--card); border:1px solid var(--rule); position:relative;
+    opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .case.visible{opacity:1; transform:translateY(0);}
+
+  .tab{
+    position:absolute; top:-16px; left:28px; background:var(--ink); color:var(--paper);
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.08em; padding:6px 14px;
+  }
+
+  .case-inner{padding:44px 40px 40px;}
+
+  .case-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--rule); padding-bottom:22px; margin-bottom:26px;
+  }
+  .case-head h3{ font-family:var(--serif); font-weight:600; font-size:1.6rem; margin:0 0 8px; max-width:540px; }
+  .case-head .dek{ color:var(--ink-soft); font-size:0.98rem; max-width:540px; margin:0; }
+  .meta-tags{
+    display:flex; flex-direction:column; gap:6px; font-family:var(--mono); font-size:0.72rem;
+    color:var(--ink-soft); text-align:right; min-width:170px;
+  }
+  .meta-tags span strong{color:var(--ink); font-weight:500;}
+
+  .subhead{
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--accent-deep); margin:30px 0 12px;
+  }
+  .subhead:first-child{margin-top:0;}
+  .subhead .note{ text-transform:none; letter-spacing:0; color:var(--ink-soft); font-size:0.72rem; margin-left:6px; }
+
+  .field{ display:grid; grid-template-columns:150px 1fr; gap:6px 22px; padding:16px 0; border-bottom:1px dashed var(--rule); }
+  .field:last-child{border-bottom:none;}
+  .field .flag{
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--paper-deep); align-self:start; padding:3px 8px; width:fit-content;
+  }
+  .field.finding .flag{background:var(--accent); color:var(--ink);}
+  .field.decision .flag{background:var(--teal); color:var(--paper);}
+  .field.limits .flag{background:var(--muted-flag); color:var(--ink-soft);}
+  .field p{margin:0; font-size:0.96rem; color:var(--ink);}
+  .field p.quote{ font-family:var(--serif); font-style:italic; font-size:1.08rem; color:var(--ink); }
+  .field ul{margin:0; padding-left:18px;}
+  .field ul li{margin-bottom:6px; font-size:0.96rem;}
+  .field ul li::marker{color:var(--accent-deep);}
+
+  .outcome-block{ margin-top:8px; padding-top:4px; }
+  .outcome-block p{ font-size:0.96rem; color:var(--ink-soft); margin:0 0 10px; }
+  .outcome-block strong{color:var(--accent-deep); font-weight:600;}
+
+  /* ============ OUTCOME ARTIFACTS ============ */
+  .artifact{ margin-top:6px; }
+  .artifact-caption{ font-family:var(--mono); font-size:0.68rem; color:var(--ink-soft); margin-top:10px; font-style:italic; }
+  .artifact-download{
+    display:inline-block; margin-top:14px; font-family:var(--mono); font-size:0.76rem;
+    color:var(--teal); text-decoration:none; border-bottom:1px solid var(--teal); padding-bottom:1px;
+  }
+  .artifact-download:hover{color:var(--accent-deep); border-color:var(--accent-deep);}
+
+  .browser-chrome{
+    display:flex; align-items:center; gap:6px; padding:9px 14px;
+    background:var(--paper-deep); border:1px solid var(--rule); border-bottom:none;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--rule);}
+  .browser-url{ margin-left:10px; font-family:var(--mono); font-size:0.7rem; color:var(--ink-soft); background:var(--paper); padding:2px 10px; border:1px solid var(--rule); }
+
+  /* case 1 — before/after browser split */
+  .browser-split{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--rule); border-top:none; }
+  .split-pane{ padding:22px; }
+  .split-pane.before-pane{ border-right:1px dashed var(--rule); }
+  .pane-label{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:16px; }
+  .tab-chip{ background:var(--paper); border:1px solid var(--rule); font-family:var(--mono); font-size:0.72rem; padding:6px 10px; position:relative; box-shadow:0 2px 5px rgba(0,0,0,0.06); }
+  .tab-chip.offset1{ margin-left:16px; margin-top:-8px; opacity:0.85; }
+  .tab-chip.offset2{ margin-left:32px; margin-top:-8px; opacity:0.7; }
+  .warn-line{ margin-top:22px; font-size:0.8rem; color:var(--accent-deep); font-weight:600; }
+  .timeline{ display:flex; flex-direction:column; gap:16px; }
+  .t-item{ display:flex; gap:10px; align-items:flex-start; }
+  .t-item .t-dot{ width:9px; height:9px; border-radius:50%; background:var(--teal); margin-top:5px; flex-shrink:0; }
+  .t-item.muted .t-dot{ background:var(--rule); }
+  .t-item strong{ font-size:0.88rem; }
+  .t-item.muted strong{ color:var(--ink-soft); font-weight:500;}
+  .t-sub{ font-size:0.74rem; color:var(--ink-soft); margin-top:2px; }
+
+  /* case 3 — form mock */
+  .form-body{ border:1px solid var(--rule); border-top:none; padding:24px; }
+  .progress-steps{ display:flex; gap:8px; margin-bottom:22px; font-family:var(--mono); font-size:0.66rem; flex-wrap:wrap; }
+  .step{ padding:6px 12px; background:var(--paper); border:1px solid var(--rule); color:var(--ink-soft); }
+  .step.done{ background:var(--teal); color:var(--paper); border-color:var(--teal); }
+  .step.active{ background:var(--accent); color:var(--ink); border-color:var(--accent); font-weight:600; }
+  .form-label{ display:block; font-size:0.9rem; margin-bottom:8px; }
+  .form-label .hint{ display:block; font-size:0.76rem; color:var(--ink-soft); font-weight:400; margin-top:3px; }
+  .form-input{ border:1px solid var(--rule); background:var(--paper); padding:10px 12px; font-size:0.85rem; color:var(--ink-soft); margin-bottom:20px; }
+  .success-banner{ background:var(--teal); color:var(--paper); padding:12px 14px; font-size:0.85rem; }
+
+  /* case 5 — phone mock */
+  .phone-mock{ display:flex; justify-content:center; padding:14px 0 6px; }
+  .phone-frame{ width:230px; border:6px solid var(--ink); border-radius:26px; background:var(--card); overflow:hidden; position:relative;}
+  .phone-notch{ width:60px; height:14px; background:var(--ink); margin:0 auto; border-radius:0 0 10px 10px; }
+  .phone-screen{ padding:20px 18px 26px; }
+  .phone-title{ font-family:var(--serif); font-weight:600; font-size:1.02rem; margin-bottom:18px; }
+  .phone-field{ font-size:0.8rem; color:var(--ink-soft); border-bottom:1px solid var(--rule); padding-bottom:9px; margin-bottom:14px; overflow:hidden; }
+  .phone-field span{ color:var(--ink); font-weight:500; float:right; }
+  .phone-btn{ width:100%; background:var(--accent); color:var(--ink); border:none; padding:11px; font-family:var(--sans); font-weight:600; font-size:0.85rem; margin:12px 0 14px; cursor:default; }
+  .phone-defer{ font-size:0.68rem; color:var(--ink-soft); text-align:center; }
+
+  /* case 2 — sheet mock */
+  .sheet-tabs{ display:flex; gap:2px; }
+  .sheet-tab{ font-family:var(--mono); font-size:0.66rem; padding:8px 14px; background:var(--paper-deep); color:var(--ink-soft); border:1px solid var(--rule); border-bottom:none; }
+  .sheet-tab.active{ background:var(--card); color:var(--ink); font-weight:600; }
+  .sheet-banner{ background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:0.7rem; padding:9px 14px; }
+  .sheet-table{ width:100%; border-collapse:collapse; font-family:var(--mono); font-size:0.78rem; }
+  .sheet-table th{ background:var(--teal); color:var(--paper); text-align:left; padding:9px 14px; font-weight:500; }
+  .sheet-table td{ padding:9px 14px; border-bottom:1px solid var(--rule); border-right:1px solid var(--rule); background:var(--card); }
+  .sheet-summary{ background:var(--accent); color:var(--ink); font-size:0.85rem; font-style:italic; padding:13px 14px; font-family:var(--serif); }
+
+  /* case 4 — slide mock */
+  .slide-frame{ background:var(--ink); color:var(--paper); padding:26px 28px; border:1px solid var(--rule); display:flex; flex-direction:column; min-height:260px; }
+  .slide-eyebrow{ font-family:var(--mono); font-size:0.65rem; color:var(--accent); letter-spacing:0.1em; margin-bottom:10px; }
+  .slide-title{ font-family:var(--serif); font-weight:600; font-size:1.25rem; margin-bottom:22px; }
+  .slide-chart{ display:flex; align-items:flex-end; gap:30px; flex:1; padding-bottom:4px; }
+  .bar-col{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:150px; flex:1; }
+  .bar-col .bar{ width:38px; background:var(--accent); }
+  .bar-col .bar.mid{ background:#7C8B90; }
+  .bar-col span{ font-family:var(--mono); font-size:0.62rem; color:#B9B2A0; margin-top:9px; text-align:center; }
+  .bar-col strong{ font-size:0.75rem; margin-bottom:5px; }
+
+  /* FOOTER */
+  footer{ padding:70px 6vw 60px; border-top:1px solid var(--rule); max-width:980px; margin:0 auto; }
+  footer h2{ font-family:var(--serif); font-size:1.9rem; font-weight:600; margin:0 0 18px; }
+  footer p{color:var(--ink-soft); max-width:520px; margin:0 0 28px;}
+  .contact-row{ display:flex; gap:28px; flex-wrap:wrap; font-family:var(--mono); font-size:0.82rem; }
+  .contact-row a{text-decoration:none; border-bottom:1px solid var(--teal);}
+  .foot-note{ margin-top:50px; font-family:var(--mono); font-size:0.7rem; color:var(--ink-soft); letter-spacing:0.04em; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wordmark">SAMANVITA RAO <span>/ ux research</span></div>
+  <div class="navlinks">
+    <a href="#files">Case Files</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Portfolio — UX Research &amp; Product Design</div>
+  <h1 class="headline">Research that <em>moves</em><br>a decision, not just a deck.</h1>
+  <p class="sub">Five self-directed studies spanning legal-tech, data literacy, civic accessibility, AI trust, and small-business onboarding — each one built the way I actually work: define the question, go find real users, let the finding argue for the redesign.</p>
+  <div class="hero-meta">
+    <span><strong>Based in</strong> Hyderabad, India</span>
+    <span><strong>Background</strong> Analytics · UX/Design · Ops</span>
+    <span><strong>Education</strong> MS Business Analytics, Hult · Dip. Communication Design, ISDI Parsons</span>
+  </div>
+</header>
+
+<div class="bridge">
+  <div class="tag">Working thesis</div>
+  <p>Most portfolios show pretty personas. Mine shows the handoff — the moment a research finding becomes a shipped design decision. Every case file below follows the same spine: context, approach, findings, decisions, the outcome artifact, and an honest account of what the study didn't prove.</p>
+</div>
+
+<div class="index-heading" id="files">
+  <h2>Case Files</h2>
+  <span class="count">01 — 05</span>
+</div>
+
+<section class="files">
+
+  <article class="case">
+    <div class="tab">CASE FILE / 01</div>
+    <div class="case-inner">
+      <div class="case-head">
+        <div>
+          <h3>Redesigning case intake for legal teams</h3>
+          <p class="dek">Grounded in my own venture, Legal Fiber — researching where paralegals and lawyers lose time and trust in document-heavy case workflows.</p>
+        </div>
+        <div class="meta-tags">
+          <span><strong>Method</strong> Contextual inquiry</span>
+          <span><strong>Participants</strong> n=9</span>
+          <span><strong>Duration</strong> 3 weeks</span>
+        </div>
+      </div>
+
+      <div class="subhead">Context</div>
+      <div class="field">
+        <span class="flag">Why</span>
+        <p>Case intake is the first place a firm's document trail either stays trustworthy or starts fraying. At Legal Fiber, staff regularly worked across scanned filings, email threads, and shared drives with no single record of what was current — a problem I'd seen firsthand and wanted to study properly rather than patch informally.</p>
+      </div>
+
+      <div class="subhead">Approach</div>
+      <div class="field">
+        <span class="flag">Who / How</span>
+        <ul>
+          <li>6 paralegals and 3 associate lawyers across two small firms</li>
+          <li>Shadowed live intake sessions and mapped the actual (not documented) workflow</li>
+          <li>Cross-referenced interview claims against document version logs to catch gaps between what people said and what the system recorded</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Findings</div>
+      <div class="field finding">
+        <span class="flag">Finding 01</span>
+        <p class="quote">"I keep three tabs open just to confirm which version of a filing is current." — recurring sentiment across interviews</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 02</span>
+        <p>Intake status updates happened mostly over WhatsApp and email — channels outside the system of record — meaning the "official" case file was often stale by the time anyone checked it.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 03</span>
+        <p>Several paralegals had quietly built their own spreadsheet trackers as a workaround, a strong signal that the existing system had lost their trust rather than just their attention.</p>
+      </div>
+
+      <div class="subhead">Design response</div>
+      <div class="field decision">
+        <span class="flag">Decision 01</span>
+        <p>Single source-of-truth document timeline with visible version state, replacing tab-switching with inline comparison.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 02</span>
+        <p>Built a status/comment thread directly into the case record, so updates that used to live in WhatsApp had a faster, equally casual home inside the system instead.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 03</span>
+        <p>Added a visible "who touched this file last" audit trail — addressing the trust gap from Finding 03 before asking anyone to give up their spreadsheet.</p>
+      </div>
+
+      <div class="subhead">Outcome Artifact <span class="note">— redesigned product (website/app)</span></div>
+      <div class="artifact">
+        <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="browser-url">legalfiber.app/cases/4821</div></div>
+        <div class="browser-split">
+          <div class="split-pane before-pane">
+            <div class="pane-label">BEFORE</div>
+            <div class="tab-chip">Filing_v3_FINAL.pdf</div>
+            <div class="tab-chip offset1">Filing_v3_FINAL_edited.pdf</div>
+            <div class="tab-chip offset2">Filing_v2.pdf</div>
+            <div class="warn-line">⚠ which version is current?</div>
+          </div>
+          <div class="split-pane after-pane">
+            <div class="pane-label">AFTER</div>
+            <div class="timeline">
+              <div class="t-item"><span class="t-dot"></span><div><strong>v3 — Current</strong><div class="t-sub">Edited by R. Iyer · 2 hrs ago</div></div></div>
+              <div class="t-item muted"><span class="t-dot"></span><div><strong>v2</strong><div class="t-sub">Superseded · 3 days ago</div></div></div>
+              <div class="t-item muted"><span class="t-dot"></span><div><strong>v1</strong><div class="t-sub">Filed · 9 days ago</div></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="artifact-caption">Illustrative mockup of the redesigned intake screen — not a live product screenshot.</p>
+        <a class="artifact-download" href="./case-file-01-legal-intake.html" target="_blank" rel="noopener">↗ Open the full interactive mockup</a>
+      </div>
+
+      <div class="subhead">Outcome</div>
+      <div class="outcome-block">
+        <p><strong>What it demonstrates:</strong> domain authority in a regulated, trust-sensitive workflow most researchers never get access to, and the judgment to fix trust before fixing friction.</p>
+        <p><strong>Limitations &amp; next steps:</strong> the sample was two small firms — findings likely don't generalize to larger practices with formal case-management software already in place. A follow-up would instrument real usage post-launch to see whether the spreadsheet workarounds actually disappear.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="tab">CASE FILE / 02</div>
+    <div class="case-inner">
+      <div class="case-head">
+        <div>
+          <h3>Why managers misread their own dashboards</h3>
+          <p class="dek">A usability study on comprehension failures in operational dashboards used daily by non-technical stakeholders.</p>
+        </div>
+        <div class="meta-tags">
+          <span><strong>Method</strong> Task-based usability testing</span>
+          <span><strong>Participants</strong> n=10</span>
+          <span><strong>Duration</strong> 2 weeks</span>
+        </div>
+      </div>
+
+      <div class="subhead">Context</div>
+      <div class="field">
+        <span class="flag">Why</span>
+        <p>My analytics background made me suspicious of a common assumption in dashboard design: that if the data is correct, the chart is doing its job. I wanted to test whether non-technical managers were actually drawing the right conclusions, not just looking at the right numbers.</p>
+      </div>
+
+      <div class="subhead">Approach</div>
+      <div class="field">
+        <span class="flag">Who / How</span>
+        <ul>
+          <li>10 ops and sales managers across 3 companies, none with a data/analytics background</li>
+          <li>Task-based sessions: each participant explained what a chart meant in their own words</li>
+          <li>Every explanation was scored against the actual underlying data to catch silent misreads, not just hesitation</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Findings</div>
+      <div class="field finding">
+        <span class="flag">Finding 01</span>
+        <p>Over half of participants misread a stacked bar chart as a trend line, drawing the wrong week-over-week conclusion with full confidence.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 02</span>
+        <p>The legend's color order didn't match the order managers expected to prioritize items in, so people acted on the wrong row first.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 03</span>
+        <p>Almost nobody noticed the date-range footnote, which meant several participants unknowingly compared mismatched time periods.</p>
+      </div>
+
+      <div class="subhead">Design response</div>
+      <div class="field decision">
+        <span class="flag">Decision 01</span>
+        <p>Replaced ambiguous stacked charts with annotated single-metric views and a plain-language summary line above every chart.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 02</span>
+        <p>Reordered the legend to match the reading/priority order managers already expected, with consistent color coding across every view.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 03</span>
+        <p>Pinned a persistent date-range banner to the top of every dashboard view instead of a footnote, so the comparison window is unmissable.</p>
+      </div>
+
+      <div class="subhead">Outcome Artifact <span class="note">— excel workbook, live formulas &amp; charts</span></div>
+      <div class="artifact">
+        <div class="sheet-tabs"><span class="sheet-tab">Before (as found)</span><span class="sheet-tab active">After (redesign)</span></div>
+        <div class="sheet-banner">REPORTING WINDOW &nbsp;&nbsp; Wk 1 – Wk 5, FY26</div>
+        <table class="sheet-table">
+          <tr><th>Week</th><th>Total Revenue</th><th>Change vs prior week</th></tr>
+          <tr><td>Wk 3</td><td>$102k</td><td>+12.1%</td></tr>
+          <tr><td>Wk 4</td><td>$107k</td><td>+4.9%</td></tr>
+          <tr><td>Wk 5</td><td>$109k</td><td>+1.9%</td></tr>
+        </table>
+        <div class="sheet-summary">"Revenue is +1.9% vs last week, and up +19.8% across the Wk 1–Wk 5 window shown above."</div>
+        <a class="artifact-download" href="./case-file-02-dashboard-outcome.xlsx" download>⬇ Download the workbook (.xlsx) — Before/After sheets, live formulas &amp; native charts</a>
+      </div>
+
+      <div class="subhead">Outcome</div>
+      <div class="outcome-block">
+        <p><strong>What it demonstrates:</strong> the analytics-to-design bridge — not just reading data correctly myself, but designing so other people read it correctly too.</p>
+        <p><strong>Limitations &amp; next steps:</strong> this measured comprehension in a test setting, not whether corrected reads actually changed real decisions on the job. The natural next step is instrumenting the redesigned dashboard to see if decision quality (not just comprehension) improves.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="tab">CASE FILE / 03</div>
+    <div class="case-inner">
+      <div class="case-head">
+        <div>
+          <h3>Accessibility audit of a public civic service portal</h3>
+          <p class="dek">Heuristic evaluation plus interviews with elderly and low-literacy users navigating a citizen-facing government service site.</p>
+        </div>
+        <div class="meta-tags">
+          <span><strong>Method</strong> Heuristic audit + interviews</span>
+          <span><strong>Participants</strong> n=8</span>
+          <span><strong>Duration</strong> 4 weeks</span>
+        </div>
+      </div>
+
+      <div class="subhead">Context</div>
+      <div class="field">
+        <span class="flag">Why</span>
+        <p>Civic portals are used by the people least likely to be represented in a typical usability panel. I wanted a case study that measured real exclusion, not the standard SaaS-onboarding flow that dominates most portfolios.</p>
+      </div>
+
+      <div class="subhead">Approach</div>
+      <div class="field">
+        <span class="flag">Who / How</span>
+        <ul>
+          <li>8 participants: 3 elderly users, 3 low-literacy users, 2 screen-reader users</li>
+          <li>WCAG-based heuristic audit of the existing portal</li>
+          <li>In-person interviews plus a recorded screen-reader walkthrough, with participant consent</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Findings</div>
+      <div class="field finding">
+        <span class="flag">Finding 01</span>
+        <p class="quote">"I got to the form and just didn't know if I'd done it right." — participant, after a successful but silent form submission</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 02</span>
+        <p>Legal/bureaucratic field labels like "proof of domicile" caused people to guess at meaning or abandon the form entirely rather than ask for help.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 03</span>
+        <p>The multi-step form had no progress indicator; several users assumed the site had frozen or broken and quit, when in fact they were nearly done.</p>
+      </div>
+
+      <div class="subhead">Design response</div>
+      <div class="field decision">
+        <span class="flag">Decision 01</span>
+        <p>Added plain-language, screen-reader-first status confirmation instead of a purely visual success state.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 02</span>
+        <p>Relabeled jargon fields in plain language with an inline example ("proof of domicile — e.g. a recent electricity bill").</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 03</span>
+        <p>Added a visible step progress indicator with plain step names, directly addressing the false "it's broken" assumption from Finding 03.</p>
+      </div>
+
+      <div class="subhead">Outcome Artifact <span class="note">— redesigned product (website/app)</span></div>
+      <div class="artifact">
+        <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><div class="browser-url">citizenservices.gov.in/apply</div></div>
+        <div class="form-body">
+          <div class="progress-steps">
+            <div class="step done">1. Your details</div>
+            <div class="step active">2. Proof of residence</div>
+            <div class="step">3. Review &amp; submit</div>
+          </div>
+          <label class="form-label">Proof of domicile
+            <span class="hint">e.g. a recent electricity or water bill in your name</span>
+          </label>
+          <div class="form-input">Upload a file…</div>
+          <div class="success-banner">✓ Application submitted — reference #4821. You'll hear back within 5 working days.</div>
+        </div>
+        <p class="artifact-caption">Illustrative mockup of the redesigned application flow — not a live product screenshot.</p>
+        <a class="artifact-download" href="./case-file-03-civic-portal.html" target="_blank" rel="noopener">↗ Open the full interactive mockup</a>
+      </div>
+
+      <div class="subhead">Outcome</div>
+      <div class="outcome-block">
+        <p><strong>What it demonstrates:</strong> rigor on a high-stakes, socially consequential product, and comfort designing for users very different from myself.</p>
+        <p><strong>Limitations &amp; next steps:</strong> the study covered one portal in one language. Findings around jargon and progress indicators likely hold more broadly, but a next phase would replicate the audit in regional-language versions of the same portal.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="tab">CASE FILE / 04</div>
+    <div class="case-inner">
+      <div class="case-head">
+        <div>
+          <h3>Do people trust AI-generated recommendations?</h3>
+          <p class="dek">An exploratory study on user trust signals when content or suggestions are AI-generated versus human-curated.</p>
+        </div>
+        <div class="meta-tags">
+          <span><strong>Method</strong> Comparative survey + interviews</span>
+          <span><strong>Participants</strong> n=48</span>
+          <span><strong>Duration</strong> 3 weeks</span>
+        </div>
+      </div>
+
+      <div class="subhead">Context</div>
+      <div class="field">
+        <span class="flag">Why</span>
+        <p>AI attribution labels are showing up everywhere with almost no research behind how they land. Given my own work in AI-assisted content, I wanted to test the trust question directly instead of assuming disclosure is automatically good or bad.</p>
+      </div>
+
+      <div class="subhead">Approach</div>
+      <div class="field">
+        <span class="flag">Who / How</span>
+        <ul>
+          <li>40 survey respondents, e-commerce shoppers, shown identical recommendations under varied attribution labels</li>
+          <li>8 follow-up interviews to unpack the reasoning behind survey responses</li>
+          <li>Same recommendation set tested across "no label," "AI-generated" only, and "AI-generated + reason" conditions</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Findings</div>
+      <div class="field finding">
+        <span class="flag">Finding 01</span>
+        <p>Trust dropped only when the AI label appeared with no explanation of why a suggestion was made — the unexplained label was the trust cost, not the AI itself.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 02</span>
+        <p>Adding a one-line reason alongside the AI label recovered trust to close to the "no label" baseline.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 03</span>
+        <p>Repeated exposure to unexplained AI labels bred a kind of recommendation fatigue — participants said they started ignoring the section altogether after a few sessions.</p>
+      </div>
+
+      <div class="subhead">Design response</div>
+      <div class="field decision">
+        <span class="flag">Decision 01</span>
+        <p>Designed a lightweight "why you're seeing this" pattern that pairs every AI-generated suggestion with a one-line reason.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 02</span>
+        <p>Tied each reason to the actual signal used (past purchase, browsing history) rather than generic boilerplate, specifically to avoid the fatigue effect from Finding 03.</p>
+      </div>
+
+      <div class="subhead">Outcome Artifact <span class="note">— research readout deck</span></div>
+      <div class="artifact">
+        <div class="slide-frame">
+          <div class="slide-eyebrow">CASE FILE / 04</div>
+          <div class="slide-title">Trust score by condition</div>
+          <div class="slide-chart">
+            <div class="bar-col"><strong>7.4</strong><div class="bar" style="height:74%"></div><span>No label</span></div>
+            <div class="bar-col"><strong>5.1</strong><div class="bar mid" style="height:51%"></div><span>AI label,<br>no reason</span></div>
+            <div class="bar-col"><strong>7.1</strong><div class="bar" style="height:71%"></div><span>AI label<br>+ reason</span></div>
+          </div>
+        </div>
+        <a class="artifact-download" href="./case-file-04-ai-trust-slides.pptx" download>⬇ Download the deck (.pptx) — 5 slides, methodology through outcome</a>
+      </div>
+
+      <div class="subhead">Outcome</div>
+      <div class="outcome-block">
+        <p><strong>What it demonstrates:</strong> research fluency on an emerging-tech UX question, translating a trust finding directly into an interface pattern.</p>
+        <p><strong>Limitations &amp; next steps:</strong> tested in one product category (e-commerce) over a short window. A longer-running study would check whether trust recovery from Decision 01 holds up over repeated sessions, or fades the way the original unexplained label did.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="tab">CASE FILE / 05</div>
+    <div class="case-inner">
+      <div class="case-head">
+        <div>
+          <h3>Onboarding drop-off in a small-business finance tool</h3>
+          <p class="dek">Researching where first-time small business owners abandon setup in an invoicing/finance tool, and what mental models they arrive with.</p>
+        </div>
+        <div class="meta-tags">
+          <span><strong>Method</strong> Funnel analysis + interviews</span>
+          <span><strong>Participants</strong> n=12</span>
+          <span><strong>Duration</strong> 3 weeks</span>
+        </div>
+      </div>
+
+      <div class="subhead">Context</div>
+      <div class="field">
+        <span class="flag">Why</span>
+        <p>Onboarding drop-off is usually diagnosed from a funnel chart alone. I wanted to pair the numbers with the actual mental model each person brought in — the kind of analytics-plus-interview approach my background is built for.</p>
+      </div>
+
+      <div class="subhead">Approach</div>
+      <div class="field">
+        <span class="flag">Who / How</span>
+        <ul>
+          <li>12 first-time small business owners setting up a finance/invoicing tool for the first time</li>
+          <li>Funnel/drop-off analysis to identify the exact step each participant abandoned at</li>
+          <li>Follow-up interviews targeted precisely at that step, rather than a generic onboarding walkthrough</li>
+        </ul>
+      </div>
+
+      <div class="subhead">Findings</div>
+      <div class="field finding">
+        <span class="flag">Finding 01</span>
+        <p class="quote">"I just wanted to send one invoice — why is it asking me to set up tax categories first?" — participant who abandoned at setup step 3</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 02</span>
+        <p>Several owners didn't understand why a bank connection was required before sending a first invoice, and read the request as a risk or scam signal rather than a normal setup step.</p>
+      </div>
+      <div class="field finding">
+        <span class="flag">Finding 03</span>
+        <p>Some participants who left setup partway through never returned, because there was no persistent prompt reminding them setup was incomplete — they simply forgot it existed.</p>
+      </div>
+
+      <div class="subhead">Design response</div>
+      <div class="field decision">
+        <span class="flag">Decision 01</span>
+        <p>Rebuilt onboarding around a "send your first invoice in one step" path, deferring tax and category setup until after the first success moment.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 02</span>
+        <p>Added a plain-language "why we ask" explanation and trust signals before the bank connection step, and moved that step to after the first invoice was sent.</p>
+      </div>
+      <div class="field decision">
+        <span class="flag">Decision 03</span>
+        <p>Introduced a persistent but gentle, dismissible banner nudging users to finish incomplete setup — addressing the "forgot it existed" pattern from Finding 03.</p>
+      </div>
+
+      <div class="subhead">Outcome Artifact <span class="note">— redesigned product (mobile app)</span></div>
+      <div class="artifact phone-mock">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-title">Send your first invoice</div>
+            <div class="phone-field">To <span>Acme Co.</span></div>
+            <div class="phone-field">Amount <span>$450</span></div>
+            <button class="phone-btn">Send invoice</button>
+            <div class="phone-defer">Tax categories &amp; bank linking — set up later</div>
+          </div>
+        </div>
+      </div>
+      <p class="artifact-caption" style="text-align:center;">Illustrative mockup of the redesigned first-run screen — not a live product screenshot.</p>
+      <p style="text-align:center; margin-top:10px;"><a class="artifact-download" href="./case-file-05-onboarding.html" target="_blank" rel="noopener">↗ Open the full interactive mockup</a></p>
+
+      <div class="subhead">Outcome</div>
+      <div class="outcome-block">
+        <p><strong>What it demonstrates:</strong> operations instinct applied to product — using funnel logic and interviews together instead of redesigning off intuition alone.</p>
+        <p><strong>Limitations &amp; next steps:</strong> the sample was owners in their first 30 days of use, all in one product category. A next step would track whether the redesigned flow actually raises first-invoice completion rate, not just qualitative satisfaction.</p>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<footer id="contact">
+  <h2>Let's talk research.</h2>
+  <p>Open to UX Research, Product Design, and hybrid analyst-designer roles. Full write-ups, methodology notes, and raw interview guides available on request.</p>
+  <div class="contact-row">
+    <a href="mailto:hello@samanvitarao.com">hello@samanvitarao.com</a>
+    <a href="https://sammie-rao.github.io/samanvita-rao" target="_blank" rel="noopener">Portfolio</a>
+    <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="foot-note">© 2026 SAMANVITA RAO — CASE FILES 01–05 — RESEARCH &amp; DESIGN PORTFOLIO</div>
+</footer>
+
+<script>
+  const cases = document.querySelectorAll('.case');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  cases.forEach(c=>io.observe(c));
+</script>
+
+</body>
+</html>

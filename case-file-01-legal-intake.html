@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case File 01 — Outcome Mockup — Case Intake Redesign</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20262C; --ink-soft:#454F58; --paper:#EFE8D9; --paper-deep:#E4DBC6;
+    --card:#F8F4EA; --accent:#C99A2E; --accent-deep:#9C7620; --teal:#2F5D62; --rule:#C7BCA3;
+    --serif:'Fraunces',serif; --sans:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.5;}
+  .frame-label{
+    text-align:center; padding:14px; font-family:var(--mono); font-size:0.72rem;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft);
+    background:var(--paper-deep); border-bottom:1px solid var(--rule);
+  }
+  .app{ max-width:1040px; margin:0 auto; background:var(--card); min-height:100vh; border-left:1px solid var(--rule); border-right:1px solid var(--rule);}
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 32px; border-bottom:1px solid var(--rule); background:var(--ink); color:var(--paper);
+  }
+  .topbar .brand{font-family:var(--serif); font-weight:600; font-size:1.05rem;}
+  .topbar .brand span{color:var(--accent);}
+  .topbar .who{font-family:var(--mono); font-size:0.72rem; color:#C9BFA6;}
+
+  .case-header{
+    padding:26px 32px 20px; border-bottom:1px solid var(--rule);
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;
+  }
+  .case-header h1{font-family:var(--serif); font-size:1.7rem; font-weight:600; margin:0 0 6px;}
+  .case-header .sub{font-family:var(--mono); font-size:0.75rem; color:var(--ink-soft);}
+  .badge{
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+    padding:5px 10px; background:var(--teal); color:var(--paper);
+  }
+
+  .layout{display:grid; grid-template-columns:1fr 300px; gap:0;}
+  .main{padding:28px 32px; border-right:1px solid var(--rule);}
+  .side{padding:28px 24px;}
+
+  .section-label{
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--accent-deep); margin:0 0 16px; display:flex; align-items:center; gap:10px;
+  }
+
+  .timeline{list-style:none; margin:0 0 32px; padding:0; border-left:2px solid var(--rule); padding-left:22px;}
+  .timeline li{position:relative; padding-bottom:22px;}
+  .timeline li::before{
+    content:""; position:absolute; left:-28px; top:4px; width:10px; height:10px;
+    background:var(--paper-deep); border:2px solid var(--ink-soft); border-radius:50%;
+  }
+  .timeline li.current::before{background:var(--accent); border-color:var(--accent-deep);}
+  .doc-card{
+    background:var(--paper); border:1px solid var(--rule); padding:14px 16px;
+  }
+  .doc-card .row{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .doc-card .name{font-weight:600; font-size:0.94rem;}
+  .doc-card .ver{font-family:var(--mono); font-size:0.68rem; color:var(--ink-soft);}
+  .doc-card .tag-current{
+    font-family:var(--mono); font-size:0.62rem; letter-spacing:0.06em; text-transform:uppercase;
+    background:var(--accent); color:var(--ink); padding:2px 7px;
+  }
+  .doc-card .meta{font-family:var(--mono); font-size:0.72rem; color:var(--ink-soft);}
+  .compare-link{font-family:var(--mono); font-size:0.7rem; color:var(--teal); cursor:pointer; text-decoration:underline; margin-top:8px; display:inline-block;}
+
+  .thread{display:flex; flex-direction:column; gap:14px;}
+  .msg{background:var(--paper); border:1px solid var(--rule); padding:12px 14px; max-width:88%;}
+  .msg .who{font-family:var(--mono); font-size:0.68rem; color:var(--teal); margin-bottom:4px;}
+  .msg.system{background:transparent; border:1px dashed var(--rule); color:var(--ink-soft); font-family:var(--mono); font-size:0.72rem; max-width:100%;}
+
+  .audit-box{background:var(--paper); border:1px solid var(--rule); padding:16px; margin-bottom:22px;}
+  .audit-box .title{font-family:var(--mono); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin-bottom:10px;}
+  .audit-row{display:flex; justify-content:space-between; font-size:0.82rem; padding:6px 0; border-bottom:1px dashed var(--rule);}
+  .audit-row:last-child{border-bottom:none;}
+  .audit-row .name{font-weight:500;}
+  .audit-row .time{font-family:var(--mono); font-size:0.68rem; color:var(--ink-soft);}
+
+  .note-callout{
+    background:var(--card); border:1px solid var(--accent); border-radius:2px; padding:14px 16px;
+    font-size:0.82rem; color:var(--ink-soft);
+  }
+  .note-callout strong{color:var(--accent-deep); display:block; font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:6px;}
+</style>
+</head>
+<body>
+<div class="frame-label">OUTCOME MOCKUP — CASE FILE 01 — CASE INTAKE REDESIGN — DESKTOP VIEW</div>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">Fiber<span>Case</span></div>
+    <div class="who">Logged in as A. Rao, Associate</div>
+  </div>
+
+  <div class="case-header">
+    <div>
+      <h1>Sharma vs. Verma Estate — Intake File</h1>
+      <div class="sub">FILE #LF-2291 · OPENED 12 JAN 2026 · JURISDICTION: HYDERABAD CIVIL</div>
+    </div>
+    <div class="badge">Status: Active Intake</div>
+  </div>
+
+  <div class="layout">
+    <div class="main">
+      <div class="section-label">Document Timeline — single source of truth</div>
+      <ul class="timeline">
+        <li>
+          <div class="doc-card">
+            <div class="row"><span class="name">Affidavit of Claim</span><span class="ver">v3 · uploaded by A. Rao</span></div>
+            <div class="meta">Replaces v2 — clause 4 amended per client correction</div>
+            <span class="compare-link">Compare v2 → v3</span>
+          </div>
+        </li>
+        <li class="current">
+          <div class="doc-card">
+            <div class="row"><span class="name">Property Title Deed</span><span class="tag-current">Current</span></div>
+            <div class="meta">v1 · verified against registrar copy · 14 Jan 2026</div>
+          </div>
+        </li>
+        <li>
+          <div class="doc-card">
+            <div class="row"><span class="name">Witness Statement — R. Iyer</span><span class="ver">v1 · uploaded by S. Menon</span></div>
+            <div class="meta">Awaiting notarization — flagged in status thread →</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="section-label">Status Thread — replaces informal WhatsApp updates</div>
+      <div class="thread">
+        <div class="msg"><div class="who">S. MENON — PARALEGAL</div>Witness statement is signed but not yet notarized. Following up with R. Iyer's office today.</div>
+        <div class="msg system">SYSTEM — Property Title Deed marked "Current" after registrar verification (auto-logged)</div>
+        <div class="msg"><div class="who">A. RAO — ASSOCIATE</div>Good — once notarized, this file is ready to move to filing review.</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="section-label">Who Touched This File</div>
+      <div class="audit-box">
+        <div class="title">Audit Trail</div>
+        <div class="audit-row"><span class="name">A. Rao</span><span class="time">Today, 10:42 AM</span></div>
+        <div class="audit-row"><span class="name">S. Menon</span><span class="time">Yesterday, 4:15 PM</span></div>
+        <div class="audit-row"><span class="name">Registrar sync</span><span class="time">14 Jan, 9:02 AM</span></div>
+      </div>
+
+      <div class="note-callout">
+        <strong>Design rationale</strong>
+        Rebuilds trust before removing the spreadsheet workaround (Finding 03) — every file shows exactly who last touched it and when, visible without asking.
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
